@@ -16,11 +16,6 @@
         document.getElementById("dodaj").addEventListener("click", function(){
             let tekst = document.getElementById("zadanie").value;
 
-            if(tekst.trim() == ""){
-                alert("Uzupełnij tekst")
-                return;
-            }
-
             let li = document.createElement("li");
             let span = document.createElement("span");
             span.textContent = tekst + " ";
