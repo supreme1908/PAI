@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form>
+
+    <input type="text" id="zadanie" placeholder="Wpisz zadanie">
+    <button id="dodaj">Dodaj zadanie</button>
+
+    <ul id="lista"></ul>
+    
+    </form>
+
+    <script>
+
+        documnet.getElementById("dodaj").addEventListener("click", function(){
+            let tekst = documnet.getElementById("zadanie").value;
+
+            if(tekst.trim() == ""){
+                return;
+            }
+
+            let li = document.createElement("li");
+            let span = document.createElement("span");
+            span.textContent = tekst;
+            let usun = document.createElement("usun");
+            usun.textContent = "Usuń";
+
+            li.appendChild(span);
+            li.appendChild(usun);
+
+            document.getElementById("lista").appendChild(li);
+
+            document.getElementById("zadanie").value = "";
+
+
+        });
+
+
+
+
+    </script>
+</body>
+</html>
