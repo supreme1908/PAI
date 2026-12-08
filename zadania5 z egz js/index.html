@@ -6,28 +6,25 @@
     <title>Document</title>
 </head>
 <body>
-    <form>
-
     <input type="text" id="zadanie" placeholder="Wpisz zadanie">
     <button id="dodaj">Dodaj zadanie</button>
 
     <ul id="lista"></ul>
-    
-    </form>
 
     <script>
 
-        documnet.getElementById("dodaj").addEventListener("click", function(){
-            let tekst = documnet.getElementById("zadanie").value;
+        document.getElementById("dodaj").addEventListener("click", function(){
+            let tekst = document.getElementById("zadanie").value;
 
             if(tekst.trim() == ""){
+                alert("Uzupełnij tekst")
                 return;
             }
 
             let li = document.createElement("li");
             let span = document.createElement("span");
-            span.textContent = tekst;
-            let usun = document.createElement("usun");
+            span.textContent = tekst + " ";
+            let usun = document.createElement("button");
             usun.textContent = "Usuń";
 
             li.appendChild(span);
@@ -35,7 +32,14 @@
 
             document.getElementById("lista").appendChild(li);
 
-            document.getElementById("zadanie").value = "";
+            usun.addEventListener("click", function(){
+                li.remove();
+                document.getElementById("zadanie").value = "";
+            })
+            span.addEventListener("click", function(){
+                span.style.textDecoration ="line-through";
+            })
+
 
 
         });
